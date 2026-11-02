@@ -1,5 +1,5 @@
 \documentclass[10pt, letterpaper]{article}
-\usepackage{draculatheme}
+% \usepackage{draculatheme}
 
 % Packages:
 \usepackage[
@@ -60,7 +60,7 @@
 \makeatletter
 \let\ps@customFooterStyle\ps@plain % Copy the plain style to customFooterStyle
 \patchcmd{\ps@customFooterStyle}{\thepage}{
-    \color{gray}\textit{\small Paul Beggs - Page \thepage{} of \pageref*{LastPage}}
+    % \color{gray}\textit{\small Paul Beggs - Page \thepage{} of \pageref*{LastPage}}
 }{}{} % replace number by desired string
 \makeatother
 \pagestyle{customFooterStyle}
@@ -166,23 +166,29 @@
     \vspace{0.3 cm}
 
     \normalsize
-    \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Conway, AR}%
+    \mbox{paulbeggs03@gmail.com}%
     \kern 0.25 cm%
     \AND%
-    \kern 0.25 cm%
-    \mbox{\hrefWithoutArrow{mailto:paulbeggs03@gmail.com}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}paulbeggs03@gmail.com}}%
-    \kern 0.25 cm%
+    \mbox{\(\mid\)}
     \AND%
     \kern 0.25 cm%
-    \mbox{\hrefWithoutArrow{tel:(573)587-9258}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}(573)587-9258}}%
-    \kern 0.25 cm%
+    \mbox{(573)587-9258}%
     \AND%
     \kern 0.25 cm%
+    \AND%
+    \mbox{\(\mid\)}
+    \AND%
     % \mbox{\hrefWithoutArrow{https://yourwebsite.com/}{\color{black}{\footnotesize\faLink}\hspace*{0.13cm}yourwebsite.com}}%
     % \kern 0.25 cm%
     % \AND%
     \kern 0.25 cm%
-    \mbox{\hrefWithoutArrow{https://www.linkedin.com/in/paul-beggs/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}paul-beggs}}%
+    \mbox{www.linkedin.com/in/paul-beggs}%
+    \kern 0.25 cm%
+    \AND%
+    \mbox{\(\mid\)}
+    \AND%
+    \kern 0.25 cm%
+    \mbox{www.github.com/PaulBeggs}
     \kern 0.25 cm%
     % \AND%
     % \kern 0.25 cm%
@@ -231,22 +237,31 @@
 
 \begin{twocolentry}
     {
-        Expected May 2026
+        August 2022 \textendash\ May 2026
     }
     \textbf{Hendrix College}
 
-    \textit{Bachelor of Arts in Mathematics and Psychology}
+    \textit{Bachelor of Arts in Mathematics, Minor in Computer Science}
 \end{twocolentry}
 
 \vspace{0.10 cm}
 
 \begin{onecolentry}
     \begin{highlights}
-        \item GPA: 3.4/4.0
-        \item \textit{Relevant Coursework:} Behavioral Neuroscience, Brain \& Behavior, Cognitive Psychology, Research Methods, Statistics, Linear Algebra, and Data Structures.
+        \item GPA: 3.5/4.0
+        \item \textit{Relevant Coursework:} Artificial Intelligence, Data Structures, Mathematical Models, Probability \& Statistics, Databases \& Web Systems, Computational Humanities
     \end{highlights}
 \end{onecolentry}
 
+\section{Technical Skills}
+
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textbf{Programming Languages:} Python (Pandas, NumPy), Java, SQL, C\# (Razor Pages), JS, HTML, CSS
+        \item \textbf{Machine Learning \& Data Analysis:} Distributional Latent Variable Models (DLVM), Bayesian Optimization, K-Nearest Neighbors (KNN), Model Validation, Root Mean Square Error (RMSE) Evaluation, Statistical Analysis, Data Visualization 
+        \item \textbf{Research \& Development:} Model Generalization, Troubleshooting Overfitting, Data Collection
+    \end{highlights}
+\end{onecolentry}
 
 % \begin{twocolentry}{
 %         \textbf{Cape Girardeau, MO}
@@ -269,20 +284,21 @@
 
 \begin{twocolentry}
     {
-        January 2025 \textendash\ Present
+        May 2025 \textendash\ August 2025
     }
-    \textbf{Behavioral Health Intern}
+    \textbf{Machine Learning Researcher (Intern)}
 
-    \textit{Conway Regional Health System}
+    \textit{NeuroMedical Informatics Lab (NMIL), Washington University in St. Louis}
 \end{twocolentry}
 
 \vspace{0.10 cm}
 
 \begin{onecolentry}
     \begin{highlights}
-        \item Excelled in data entry and management of patient records using the electronic health record (EHR) system.
-        \item Strategized with licensed therapists for treatment plans, including individual and group therapy sessions.
-        % \item Participated in multidisciplinary team meetings to discuss patient progress and treatment plans.
+        \item Quantitatively evaluated the predictions of a distributional latent variable model across multiple cognitive tasks to analyze participant performance.
+        \item Assessed and validated model performance by computing root mean square error (RMSE) between predicted and observed values.
+        \item Identified overfitting behaviors linked to excessive multi-restart gradient descent, subsequently limiting restarts to prioritize generalization and reliance on the learned mean of the latent plane.
+        \item Translated complex data findings into comprehensive visual and written presentations to communicate model behavior to lab partners.
     \end{highlights}
 \end{onecolentry}
 
@@ -300,30 +316,8 @@
 \vspace{0.10 cm}
 \begin{onecolentry}
     \begin{highlights}
-        \item Developed ability to fill prescriptions, answer phone calls, and maintain patient records, simultaneously.
-        \item Learned medical terminology to effectively communicate with patients and other healthcare professionals.
-        \item Advocated on behalf of hundreds of patients for insurance claims by contacting doctor's and insurance offices.
-    \end{highlights}
-\end{onecolentry}
-
-\section{Additional Experience and Certifications}
-
-\begin{twocolentry}
-    {
-        February 2024 \textendash\ July 2024
-    }
-    \textbf{Sexual Assault Crisis Intervention Training}
-
-    \textit{\href{https://rainn.org/}{RAINN}}
-\end{twocolentry}
-
-\vspace{0.10 cm}
-
-\begin{onecolentry}
-    \begin{highlights}
-        \item  Learned to listen empathetically, with a focus on the survivor's needs and feelings.
-        % \item Practiced active listening, crisis intervention, and de-escalation strategies.
-        % \item Learned how to provide resources and referrals to survivors of sexual assault.
+        \item Maintain accurate patient records and manage data entry within complex healthcare systems while adhering to privacy and compliance requirements.
+        \item Collaborate and communicate effectively with patients and healthcare professionals using advanced medical terminology.
     \end{highlights}
 \end{onecolentry}
 
@@ -331,144 +325,42 @@
 
 \begin{twocolentry}
     {
-        May 2024 \textendash\ Present
+        August 2025
     }
-    \textbf{Member}
+    \textbf{Manuscripts \& Presentations}
 
-    \textit{\href{https://www.kdp.org/home}{Kappa Delta Pi International Honor Society}}
-
+    \textit{McKelvey Poster Palooza}
 \end{twocolentry}
-
 \vspace{0.10 cm}
 
 \begin{onecolentry}
     \begin{highlights}
-        \item Recognition for academic excellence and commitment to education.
+        \item \textbf{Co-Author:} ``Bayesian Distributional Models of Executive Functioning,'' \textit{arXiv preprint}
+        \item \textbf{Presenter:} ``Outperforming Gradient Descent Performance in a Non-Convex Latent Variable Model Space''
     \end{highlights}
 \end{onecolentry}
 
-\vspace{0.2 cm}
-
-\begin{twocolentry}
-    {
-        August 2024
-    }
-    \textbf{Applied Suicide Intervention Skills Training (ASIST)}
-
-    \textit{\href{https://livingworks.net/training/livingworks-asist/}{LivingWorks Education}}
-\end{twocolentry}
-
-\vspace{0.10 cm}
-
-\begin{onecolentry}
-    \begin{highlights}
-        \item Participated in a 20-hour program specifically designed to intervene for people who are suicidal.
-        % \item Practiced the \textit{Pathway for Assisting Life} (PAL) Model in depth:
-        % \begin{highlightsforbulletentries}
-        %     \item \textbf{Connecting with Suicide:} Notice, evaluate, and act on suicidal behavior. This involved explicitly asking if the person was considering suicide. (With emphasis on using the word ``suicide.'')
-        %     \item \textbf{Understanding Choices:} Let them lead the conversation. Engage in empathetic listening, and ascertain the reason(s) for why they are suicidal. Do not assume or interject, always ask clarifying questions, and allow silence. Silence is crucial for self-evaluation of the current conversation.
-        %     \item \textbf{Assisting Life:} After listening, analyze the motivation behind their suicidal thoughts. Ask questions, and guide them to identify the factors that are contributing to an overwhelming feeling of hopelessness. Address these feelings. Make a safety plan by establishing attainable goals to work toward a resolve. The goal is not to \textit{solve} their problem, but to keep them safe until you can get them to a long-term professional.
-        % \end{highlightsforbulletentries}
-    \end{highlights}
-\end{onecolentry}
-
-\vspace{0.2 cm}
-
-\begin{twocolentry}
-    {
-        August 2024
-    }
-    \textbf{CPR \& AED Certified}
-
-    \textit{American Red Cross}
-\end{twocolentry}
-
-% \vspace{0.10 cm}
-% \begin{onecolentry}
-%     \begin{highlights}
-%         \item Completed training in CPR and AED for adults, children, and infants.
-%         \item Proficient in recognizing and responding to life-threatening emergencies.
-%         \item Learned how to provide immediate care until advanced medical personnel arrive.
-%     \end{highlights}
-% \end{onecolentry}
-
-% \vspace{0.2 cm}
-
-% \begin{twocolentry}{
-%         August 2024
-%     }
-%     \textbf{NARCAN\textsuperscript{\tiny\textregistered} Certified}
-
-%     \textit{Addiction Studies at University of Central Arkansas}
-% \end{twocolentry}
-
-% \vspace{0.10 cm}
-% \begin{onecolentry}
-%     \begin{highlights}
-%         \item Completed training in the administration of NARCAN\textsuperscript{\tiny\textregistered} nasal spray for opioid overdose reversal.
-%         \item Learned how to recognize the signs of an opioid overdose and quickly move the person into the recovery position.
-%     \end{highlights}
-% \end{onecolentry}
-
-% \vspace{0.2cm}
-
-
-% \begin{twocolentry}{
-
-
-
-%         August 2024}
-%     \textbf{Mental Health First Aid}
-
-%     \textit{\href{https://www.thenationalcouncil.org/our-work/mental-health-first-aid/}{National Council for Mental Wellbeing}}
-% \end{twocolentry}
-
-% \vspace{0.10cm}
-% \begin{onecolentry}
-%     \begin{highlights}
-%         \item Trained in recognizing the signs and symptoms of mental health and substance use challenges.
-%         \item Learned how to offer initial help and guide a person toward appropriate care.
-%         \item Practiced the \textit{ALGEE} action plan.
-%     \end{highlights}
-% \end{onecolentry}
-
-\vspace{0.2cm}
-
-\begin{twocolentry}
-    {
-        August 2024 \textendash\ Present
-    }
-    \textbf{Student Mentor}
-
-    \textit{\href{https://www.hendrix.edu/SOS/page.aspx?id=63461}{Student Outreach Additional Resources (SOAR)}}
-\end{twocolentry}
-
-\vspace{0.10 cm}
-
-\begin{onecolentry}
-    \begin{highlights}
-        \item Mentored students by providing resources, addressing emotional or social concerns, and ensuring their safety.
-        \item Facilitated discussions on topics such as loneliness, anxiety, mental health, and suicidal thoughts.
-    \end{highlights}
-\end{onecolentry}
-
-% Type the job description in this tiny environment. It will be hidden in the final document.
-
-% \begin{tiny}
-%     \textcolor{white}{}
-% \end{tiny}
-
-
-\section{Technical Skills}
-
-\begin{onecolentry}
-    \begin{highlights}
-        \item \textbf{Languages:} Proficient in Python and Java. Novice with C, R, JavaScript, HTML, and CSS.
-        \item \textbf{Data Analysis:} Experienced with data visualization, statistical analysis, and machine learning.
-        \item \textbf{Research:} Competent in conducting literature reviews, data collection, and data analysis.
-    \end{highlights}
-\end{onecolentry}
 \section{Academic Projects}
+
+\begin{twocolentry}
+    {
+        April 2026 \textendash\ May 2026
+    }
+    \textbf{Medical Application Website Development}
+
+    \textit{Hendrix College}
+\end{twocolentry}
+
+\vspace{0.10 cm}
+
+\begin{onecolentry}
+    \begin{highlights}
+        \item Developing a professional medical application website using C\# Razor Pages to streamline workflows for the Hendrix medical applications program.
+        \item Designing and implementing technical specifications, database architecture, and user interfaces to meet explicit business and programmatic requirements.
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.2 cm}
 
 \begin{twocolentry}
     {
@@ -477,14 +369,11 @@
     \textbf{Department of Mathematics and Computer Science}
 
     \textit{Linear Algebra Calculator}
-
 \end{twocolentry}
 
 \vspace{0.1cm}
 \begin{highlights}
     \item Designed and implemented a Java-based application using Scene Builder to aid second-year math students in understanding abstract linear algebra concepts.
-%     \item Developed an intuitive graphical user interface (GUI) for performing matrix operations, eigenvalue computations, and vector transformations.
-    \item Focused on enhancing accessibility and engagement for students struggling with complex theoretical material.
 \end{highlights}
 
 
