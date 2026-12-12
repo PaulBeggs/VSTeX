@@ -1,0 +1,87 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[top=0.5in,bottom=0.5in,left=0.75in,right=0.75in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[pdftex]{xcolor}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\hypersetup{pdftitle={Paul Beggs Resume},pdfauthor={Paul Beggs}}
+
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-6pt}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+
+\setlist[itemize]{label=\textbullet,leftmargin=14pt,itemsep=1pt,topsep=2pt,parsep=0pt}
+
+% \entry{Title}{Dates}{Subtitle}
+\newcommand{\entry}[3]{\textbf{#1}\hfill #2\\\textit{#3}\par}
+\newcommand{\gap}{\vspace{3pt}}
+
+\begin{document}
+
+\begin{center}
+{\fontsize{24}{28}\selectfont\bfseries Paul Beggs}\\[6pt]
+{\small St. Louis, MO (Open to relocation) \enspace|\enspace paulbeggs03@gmail.com \enspace|\enspace (573) 587-9258}\\[2pt]
+{\small \href{https://www.linkedin.com/in/paul-beggs/}{linkedin.com/in/paul-beggs} \enspace|\enspace \href{https://github.com/Paul-Beggs-Portfolio}{github.com/Paul-Beggs-Portfolio}}
+\end{center}
+
+\section{Education}
+\entry{Hendrix College}{August 2022 -- May 2026}{Bachelor of Arts in Mathematics, Minor in Computer Science}
+\begin{itemize}
+  \item GPA: 3.5/4.0
+  \item \textit{Relevant Coursework:} Data Structures, Artificial Intelligence, Probability \& Statistics, Mathematical Models, Databases \& Web Systems
+\end{itemize}
+
+\section{Projects}
+\entry{jPod: Handheld ESP32 Music Player}{July 2026 -- Present}{Rust, ESP-IDF, FreeRTOS, KiCad}
+\begin{itemize}
+  \item Building a handheld music player with a friend, with firmware written in Rust on ESP-IDF (esp-idf-svc).
+  \item Set up the firmware as active objects running as RTOS tasks that talk to each other through message enums, so tasks don't share state and concurrency stays manageable.
+  \item Worked on the I2C, I2S, SPI, and UART interfaces between the ESP32 and the rest of the board.
+  \item Handled interrupt scheduling and power management, and helped with the schematic design in KiCad.
+\end{itemize}
+\gap
+\entry{Medical Application Website}{April 2026 -- May 2026}{Hendrix College}
+\begin{itemize}
+  \item Built a C\# Razor Pages website for the Hendrix pre-med advisory committee to manage applications.
+  \item Wrote the technical spec and designed the database and user interface around the committee's requirements.
+\end{itemize}
+\gap
+\entry{Linear Algebra Calculator}{March 2024 -- July 2024}{Department of Mathematics and Computer Science, Hendrix College}
+\begin{itemize}
+  \item Built a Java app with Scene Builder to help second-year math students understand abstract linear algebra.
+\end{itemize}
+
+\section{Experience}
+\entry{Machine Learning Researcher (Intern)}{May 2025 -- August 2025}{NeuroMedical Informatics Lab (NMIL), Washington University in St. Louis}
+\begin{itemize}
+  \item Evaluated a distributional latent variable model's predictions across multiple cognitive tasks, using RMSE between predicted and observed values to check performance.
+  \item Found that too many multi-restart gradient descent runs were causing overfitting, and limited the restarts so the model generalized better.
+\end{itemize}
+\gap
+\entry{Licensed Pharmaceutical Technician}{February 2022 -- Present}{CVS Health}
+\begin{itemize}
+  \item Maintain accurate patient records and data entry under strict privacy and compliance requirements.
+\end{itemize}
+
+\section{Technical Skills}
+\begin{itemize}
+  \item \textbf{Languages:} Rust, Python, C\#, Java, SQL
+  \item \textbf{Embedded:} ESP32, ESP-IDF, FreeRTOS, I2C, I2S, SPI, UART, Interrupts, Power Management, Concurrency, KiCad, PCB Design, Datasheets
+  \item \textbf{Tools:} Git, GitHub, Linux (WSL2 Ubuntu), Docker, LaTeX, VS Code
+%   \item \textbf{Data \& ML:} Pandas, NumPy, Bayesian Modeling, Model Validation, Statistical Analysis
+\end{itemize}
+
+\section{Publications \& Presentations}
+\entry{McKelvey Poster Palooza}{August 2025}{Washington University in St. Louis}
+\begin{itemize}
+  \item \textbf{Co-Author:} ``Bayesian Distributional Models of Executive Functioning,'' \textit{arXiv preprint}
+  \item \textbf{Presenter:} ``Outperforming Gradient Descent Performance in a Non-Convex Latent Variable Model Space''
+\end{itemize}
+
+\end{document}
