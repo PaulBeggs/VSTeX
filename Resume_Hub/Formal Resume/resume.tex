@@ -40,45 +40,45 @@
 \section{Projects}
 \entry{jPod: Handheld ESP32 Music Player}{July 2026 -- Present}{Rust, ESP-IDF, FreeRTOS, KiCad}
 \begin{itemize}
-  \item Building a handheld music player with a friend, with firmware written in Rust on ESP-IDF (esp-idf-svc).
-  \item Set up the firmware as active objects running as RTOS tasks that talk to each other through message enums, so tasks don't share state and concurrency stays manageable.
-  \item Worked on the I2C, I2S, SPI, and UART interfaces between the ESP32 and the rest of the board.
-  \item Handled interrupt scheduling and power management, and helped with the schematic design in KiCad.
+  \item Writing Rust firmware on ESP-IDF for a handheld MP3 player I'm building with a friend
+  \item Structured the firmware as active objects so each peripheral runs as its own RTOS task with a typed mailbox
+  \item Configured the audio DAC over I2C with byte values from its datasheet register map and streamed 44.1 kHz audio to it over I2S
+  \item Handled button presses with GPIO interrupts and FreeRTOS task notifications plus debounce and long-press detection
+  \item Drew the schematic in KiCad with hierarchical sheets and custom part symbols and checked power pins against absolute maximum ratings
 \end{itemize}
 \gap
 \entry{Medical Application Website}{April 2026 -- May 2026}{Hendrix College}
 \begin{itemize}
-  \item Built a C\# Razor Pages website for the Hendrix pre-med advisory committee to manage applications.
-  \item Wrote the technical spec and designed the database and user interface around the committee's requirements.
-\end{itemize}
-\gap
-\entry{Linear Algebra Calculator}{March 2024 -- July 2024}{Department of Mathematics and Computer Science, Hendrix College}
-\begin{itemize}
-  \item Built a Java app with Scene Builder to help second-year math students understand abstract linear algebra.
+  \item Built a C\# Razor Pages website for the Hendrix pre-med advisory committee to manage applications
+  \item Wrote the technical spec and designed the database and user interface around the committee's needs
 \end{itemize}
 
 \section{Experience}
 \entry{Machine Learning Researcher (Intern)}{May 2025 -- August 2025}{NeuroMedical Informatics Lab (NMIL), Washington University in St. Louis}
 \begin{itemize}
-  \item Evaluated a distributional latent variable model's predictions across multiple cognitive tasks, using RMSE between predicted and observed values to check performance.
-  \item Found that too many multi-restart gradient descent runs were causing overfitting, and limited the restarts so the model generalized better.
+  \item Automated testing of a latent variable model's fit across cognitive tasks in Python
+  \item Tuned hyperparameters with grid search and then random search, which found the same results faster
+  \item Built a Matplotlib pipeline that graphed each run and combined every graph into one aggregate figure
+  \item Parallelized runs across two NVIDIA A2000 GPUs with bash scripts and cached results to disk to survive crashes
+  \item Found that excess gradient descent restarts caused overfitting and limited them to improve generalization
+  \item Modularized the code and wrote the missing documentation for future interns
 \end{itemize}
 \gap
 \entry{Licensed Pharmaceutical Technician}{February 2022 -- Present}{CVS Health}
 \begin{itemize}
-  \item Maintain accurate patient records and data entry under strict privacy and compliance requirements.
+  \item Maintain accurate patient records under strict privacy and compliance rules
 \end{itemize}
 
 \section{Technical Skills}
 \begin{itemize}
   \item \textbf{Languages:} Rust, Python, C\#, Java, SQL
-  \item \textbf{Embedded:} ESP32, ESP-IDF, FreeRTOS, I2C, I2S, SPI, UART, Interrupts, Power Management, Concurrency, KiCad, PCB Design, Datasheets
+  \item \textbf{Embedded:} ESP32, ESP-IDF, FreeRTOS, I2C, I2S, SPI, UART, Interrupts, Power Management, Concurrency, KiCad
   \item \textbf{Tools:} Git, GitHub, Linux (WSL2 Ubuntu), Docker, LaTeX, VS Code
-%   \item \textbf{Data \& ML:} Pandas, NumPy, Bayesian Modeling, Model Validation, Statistical Analysis
+  \item \textbf{Data \& ML:} Pandas, NumPy, Bayesian Modeling, Model Validation, Statistical Analysis
 \end{itemize}
 
 \section{Publications \& Presentations}
-\entry{McKelvey Poster Palooza}{August 2025}{Washington University in St. Louis}
+\textbf{McKelvey Poster Palooza}, \textit{Washington University in St. Louis}\hfill August 2025\par
 \begin{itemize}
   \item \textbf{Co-Author:} ``Bayesian Distributional Models of Executive Functioning,'' \textit{arXiv preprint}
   \item \textbf{Presenter:} ``Outperforming Gradient Descent Performance in a Non-Convex Latent Variable Model Space''
