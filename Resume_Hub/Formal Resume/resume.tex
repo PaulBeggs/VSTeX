@@ -1,87 +1,157 @@
-\documentclass[10pt,letterpaper]{article}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[utf8]{inputenc}
-\usepackage[top=0.5in,bottom=0.5in,left=0.75in,right=0.75in]{geometry}
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
 \usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
-\usepackage[pdftex]{xcolor}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\pdfgentounicode=1
+\usepackage[english]{babel}
+\usepackage{tabularx}
 \input{glyphtounicode}
-\hypersetup{pdftitle={Paul Beggs Resume},pdfauthor={Paul Beggs}}
 
-\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-6pt}\rule{\textwidth}{0.6pt}]
-\titlespacing*{\section}{0pt}{6pt}{4pt}
+\pagestyle{empty}
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
 
-\setlist[itemize]{label=\textbullet,leftmargin=14pt,itemsep=1pt,topsep=2pt,parsep=0pt}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
 
-% \entry{Title}{Dates}{Subtitle}
-\newcommand{\entry}[3]{\textbf{#1}\hfill #2\\\textit{#3}\par}
-\newcommand{\gap}{\vspace{3pt}}
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+% ---------- helpers ----------
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+% small-caps label used for the blocks inside the combined top section
+\newcommand{\subLabel}[1]{
+  \vspace{3pt}\item {\small\scshape\bfseries #1}\vspace{-6pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 \begin{document}
 
+% ---------- heading ----------
 \begin{center}
-{\fontsize{24}{28}\selectfont\bfseries Paul Beggs}\\[6pt]
-{\small St. Louis, MO (Open to relocation) \enspace|\enspace paulbeggs03@gmail.com \enspace|\enspace (573) 587-9258}\\[2pt]
-{\small \href{https://www.linkedin.com/in/paul-beggs/}{linkedin.com/in/paul-beggs} \enspace|\enspace \href{https://github.com/Paul-Beggs-Portfolio}{github.com/Paul-Beggs-Portfolio}}
+    \textbf{\Huge Paul Beggs} \\ \vspace{1pt}
+    \small St. Louis, MO (Open to relocation) $|$
+    \href{mailto:paulbeggs03@gmail.com}{paulbeggs03@gmail.com} $|$
+    (573) 587-9258 \\
+    \href{https://linkedin.com/in/paul-beggs}{linkedin.com/in/paul-beggs} $|$
+    \href{https://github.com/Paul-Beggs-Portfolio}{github.com/Paul-Beggs-Portfolio}
 \end{center}
 
-\section{Education}
-\entry{Hendrix College}{August 2022 -- May 2026}{Bachelor of Arts in Mathematics, Minor in Computer Science}
-\begin{itemize}
-  \item GPA: 3.5/4.0
-  \item \textit{Relevant Coursework:} Data Structures, Artificial Intelligence, Probability \& Statistics, Mathematical Models, Databases \& Web Systems
-\end{itemize}
+% ---------- combined top section ----------
+\section{Education \& Skills}
+  \resumeSubHeadingListStart
 
+    \resumeSubheading
+      {Hendrix College}{August 2022 -- May 2026}
+      {Bachelor of Arts in Mathematics, Minor in Computer Science}{GPA: 3.5/4.0}
+  \resumeSubHeadingListEnd
+  \vspace{2pt}
+  \begin{itemize}[leftmargin=0.15in, label={}, itemsep=-2pt, topsep=0pt]
+    \small
+    \item \textbf{Embedded:} ESP32, ESP-IDF, FreeRTOS, I2C, I2S, SPI, UART, Interrupts, Power Management, Concurrency, KiCad, PCB Design, Datasheets
+    \item \textbf{Languages \& Tools:} Rust, Python, C, C\#, Java, SQL, JavaScript, Git, Linux, Docker, \LaTeX
+  \end{itemize}
+  \vspace{-6pt}
+
+% ---------- projects ----------
 \section{Projects}
-\entry{jPod: Handheld ESP32 Music Player}{July 2026 -- Present}{Rust, ESP-IDF, FreeRTOS, KiCad}
-\begin{itemize}
-  \item Writing Rust firmware on ESP-IDF for a handheld MP3 player I'm building with a friend
-  \item Structured the firmware as active objects so each peripheral runs as its own RTOS task with a typed mailbox
-  \item Configured the audio DAC over I2C with byte values from its datasheet register map and streamed 44.1 kHz audio to it over I2S
-  \item Handled button presses with GPIO interrupts and FreeRTOS task notifications plus debounce and long-press detection
-  \item Drew the schematic in KiCad with hierarchical sheets and custom part symbols and checked power pins against absolute maximum ratings
-\end{itemize}
-\gap
-\entry{Medical Application Website}{April 2026 -- May 2026}{Hendrix College}
-\begin{itemize}
-  \item Built a C\# Razor Pages website for the Hendrix pre-med advisory committee to manage applications
-  \item Wrote the technical spec and designed the database and user interface around the committee's needs
-\end{itemize}
+  \resumeSubHeadingListStart
 
+    \resumeProjectHeading
+      {\textbf{jPod: Handheld ESP32 Music Player} $|$ \emph{Rust, ESP-IDF, FreeRTOS, KiCad}}{July 2026 -- Present}
+      \resumeItemListStart
+        \resumeItem{Writing Rust firmware on ESP-IDF for a handheld MP3 player I'm building with a mentor}
+        \resumeItem{Implemented active object framework to design a lockless multithreaded architecture in FreeRTOS}
+        % \resumeItem{Used lockless and waitless asynchronous design patterns implemented and scheduled through FreeRTOS tasks}
+        \resumeItem{Configured the audio DAC over I2C using read-modify-write with bit-masks from its datasheet register map}
+        \resumeItem{... and streamed 44.1 kHz audio to it over I2S (make into own line)}
+        \resumeItem{Handled button presses with GPIO interrupts and FreeRTOS task notifications plus debounce and long-press detection}
+        \resumeItem{Drew the schematic in KiCad with hierarchical sheets and custom part symbols and checked power pins against absolute maximum ratings}
+        \resumeItem{Exercised green refactoring with KiCad's electrical rules checker}
+        \resumeItem{Used strong-style programming during Rust development for DAC driver assignment}
+        \resumeItem{Used behavior driven framework to write integration tests to 90\% code coverage, tracked in LLVM}
+        \resumeItem{Used a combination of behavior driven tests and unit tests to achieve 100\% code coverage, tracked in LLVM}
+        \resumeItem{Designed custom test bench using breakout boards, wired circuits, and breadboards to perform system testing}
+        \resumeItem{Implemented Docs-as-code framework to generate mermaid diagrams and project documentation}
+        \resumeItem{Used behavior-driven framework to create executable specifications}
+        \resumeItem{PLACEHOLDER: KiCad Tests?}
+        \resumeItem{PLACEHOLDER: Talk about enums in conjunction with interfaces for clean}
+        % \resumeItem{Designed type-safe hardware abstraction APIs in Rust using enums and the type system to eliminate invalid register states at compile time} 
+        \resumeItem{Designed strongly-typed interfaces in Rust to eliminate invalid register states} % Use to talk about how this compares to C, and how Rust is more safe
+        \resumeItem{Configured one SPI bus to drive both the SD card and screen with direct memory access (DMA)}
+        \resumeItem{PLACEHOLDERS: Task-scheduling and task-switching}
+        \resumeItem{Designed firmware in ESP-IDF in FreeRTOS environment }
+        \resumeItem{PLACEHOLDER: RTOS-related stuff}
+        \resumeItem{Pair programmed using git version control and VS Code's Live Preview feature }
+
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Pre-Med Application Website} $|$ \emph{Hendrix College}}{April 2026 -- May 2026}
+      \resumeItemListStart
+        \resumeItem{Built a C\# Razor Pages website for the Hendrix pre-med advisory committee to manage applications}
+        \resumeItem{Wrote the technical spec and designed the database and user interface around the committee's requirements}
+        \resumeItem{PLACEHOLDER: Explain the nuance of having everything prepared before meeting with committee members because it was hard to schedule with them. Link that to how TDD works with hardware and safety-critical stuff}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+% ---------- experience ----------
 \section{Experience}
-\entry{Machine Learning Researcher (Intern)}{May 2025 -- August 2025}{NeuroMedical Informatics Lab (NMIL), Washington University in St. Louis}
-\begin{itemize}
-  \item Automated testing of a latent variable model's fit across cognitive tasks in Python
-  \item Tuned hyperparameters with grid search and then random search, which found the same results faster
-  \item Built a Matplotlib pipeline that graphed each run and combined every graph into one aggregate figure
-  \item Parallelized runs across two NVIDIA A2000 GPUs with bash scripts and cached results to disk to survive crashes
-  \item Found that excess gradient descent restarts caused overfitting and limited them to improve generalization
-  \item Modularized the code and wrote the missing documentation for future interns
-\end{itemize}
-\gap
-\entry{Licensed Pharmaceutical Technician}{February 2022 -- Present}{CVS Health}
-\begin{itemize}
-  \item Maintain accurate patient records under strict privacy and compliance rules
-\end{itemize}
+  \resumeSubHeadingListStart
 
-\section{Technical Skills}
-\begin{itemize}
-  \item \textbf{Languages:} Rust, Python, C\#, Java, SQL
-  \item \textbf{Embedded:} ESP32, ESP-IDF, FreeRTOS, I2C, I2S, SPI, UART, Interrupts, Power Management, Concurrency, KiCad
-  \item \textbf{Tools:} Git, GitHub, Linux (WSL2 Ubuntu), Docker, LaTeX, VS Code
-  \item \textbf{Data \& ML:} Pandas, NumPy, Bayesian Modeling, Model Validation, Statistical Analysis
-\end{itemize}
+    \resumeSubheading
+      {Machine Learning Researcher (Intern)}{May 2025 -- August 2025}
+      {NeuroMedical Informatics Lab (NMIL), Washington University in St. Louis}{}
+      \resumeItemListStart
+        \resumeItem{Automated testing of a latent variable model's fit across cognitive tasks in Python, tuning hyperparameters with grid search, then random search, which found the same results faster}
+        \resumeItem{Built a pipeline that ran the model for varying lengths of time, graphed each run, and combined them into one aggregate figure in Matplotlib}
+        \resumeItem{Parallelized runs across two NVIDIA A2000 GPUs with bash scripts and cached results to disk, which also saved progress if a session got killed}
+        \resumeItem{Modularized the code and wrote the project's missing documentation, which helped me and future interns}
+        \resumeItem{Co-authored ``Bayesian Distributional Models of Executive Functioning'' (\textit{arXiv preprint})}
+        \resumeItem{Presented ``Outperforming Gradient Descent Performance in a Non-Convex Latent Variable Model Space'' at the McKelvey Poster Palooza}
+        \resumeItem{PLACEHOLDER: Try to relate the expensiveness of AI runs with safety-critical standards of making sure everything is tip-topped off}
+      \resumeItemListEnd
 
-\section{Publications \& Presentations}
-\textbf{McKelvey Poster Palooza}, \textit{Washington University in St. Louis}\hfill August 2025\par
-\begin{itemize}
-  \item \textbf{Co-Author:} ``Bayesian Distributional Models of Executive Functioning,'' \textit{arXiv preprint}
-  \item \textbf{Presenter:} ``Outperforming Gradient Descent Performance in a Non-Convex Latent Variable Model Space''
-\end{itemize}
+    \resumeSubheading
+      {Licensed Pharmaceutical Technician}{February 2022 -- Present}
+      {CVS Health}{}
+      \resumeItemListStart
+        \resumeItem{Maintain accurate patient records and data entry under strict privacy and compliance requirements}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
 
 \end{document}
