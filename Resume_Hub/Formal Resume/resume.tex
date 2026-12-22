@@ -46,7 +46,6 @@
     \end{tabular*}\vspace{-7pt}
 }
 
-% small-caps label used for the blocks inside the combined top section
 \newcommand{\subLabel}[1]{
   \vspace{3pt}\item {\small\scshape\bfseries #1}\vspace{-6pt}
 }
@@ -75,12 +74,14 @@
 
     \resumeSubheading
       {Hendrix College}{August 2022 -- May 2026}
-      {Bachelor of Arts in Mathematics, Minor in Computer Science}{GPA: 3.5/4.0}
+      {Bachelor of Arts in Mathematics, Minor in Computer Science, Pi Mu Epsilon Member}{GPA: 3.5/4.0}
   \resumeSubHeadingListEnd
   \vspace{2pt}
   \begin{itemize}[leftmargin=0.15in, label={}, itemsep=-2pt, topsep=0pt]
     \small
-    \item \textbf{Embedded:} ESP32, ESP-IDF, FreeRTOS, I2C, I2S, SPI, UART, Interrupts, Power Management, Concurrency, KiCad, PCB Design, Datasheets
+    \item \textbf{Relevant Coursework:} Data Structures, Artificial Intelligence, Probability \& Statistics, Databases \& Web Systems 
+    \item \textbf{Embedded:} ESP32, ESP-IDF, FreeRTOS, I2C, I2S, SPI, UART, DMA, GPIO, Interrupts, Power Management
+    \item \textbf{Hardware:} KiCad, Soldering, Multimeter, Logic Analyzer
     \item \textbf{Languages \& Tools:} Rust, Python, C, C\#, Java, SQL, JavaScript, Git, Linux, Docker, \LaTeX
   \end{itemize}
   \vspace{-6pt}
@@ -88,42 +89,39 @@
 % ---------- projects ----------
 \section{Projects}
   \resumeSubHeadingListStart
-
     \resumeProjectHeading
       {\textbf{jPod: Handheld ESP32 Music Player} $|$ \emph{Rust, ESP-IDF, FreeRTOS, KiCad}}{July 2026 -- Present}
       \resumeItemListStart
-        \resumeItem{Writing Rust firmware on ESP-IDF for a handheld MP3 player I'm building with a mentor}
-        \resumeItem{Implemented active object framework to design a lockless multithreaded architecture in FreeRTOS}
-        % \resumeItem{Used lockless and waitless asynchronous design patterns implemented and scheduled through FreeRTOS tasks}
-        \resumeItem{Configured the audio DAC over I2C using read-modify-write with bit-masks from its datasheet register map}
-        \resumeItem{... and streamed 44.1 kHz audio to it over I2S (make into own line)}
-        \resumeItem{Handled button presses with GPIO interrupts and FreeRTOS task notifications plus debounce and long-press detection}
-        \resumeItem{Drew the schematic in KiCad with hierarchical sheets and custom part symbols and checked power pins against absolute maximum ratings}
-        \resumeItem{Exercised green refactoring with KiCad's electrical rules checker}
-        \resumeItem{Used strong-style programming during Rust development for DAC driver assignment}
-        \resumeItem{Used behavior driven framework to write integration tests to 90\% code coverage, tracked in LLVM}
-        \resumeItem{Used a combination of behavior driven tests and unit tests to achieve 100\% code coverage, tracked in LLVM}
-        \resumeItem{Designed custom test bench using breakout boards, wired circuits, and breadboards to perform system testing}
-        \resumeItem{Implemented Docs-as-code framework to generate mermaid diagrams and project documentation}
-        \resumeItem{Used behavior-driven framework to create executable specifications}
-        \resumeItem{PLACEHOLDER: KiCad Tests?}
-        \resumeItem{PLACEHOLDER: Talk about enums in conjunction with interfaces for clean}
-        % \resumeItem{Designed type-safe hardware abstraction APIs in Rust using enums and the type system to eliminate invalid register states at compile time} 
-        \resumeItem{Designed strongly-typed interfaces in Rust to eliminate invalid register states} % Use to talk about how this compares to C, and how Rust is more safe
-        \resumeItem{Configured one SPI bus to drive both the SD card and screen with direct memory access (DMA)}
-        \resumeItem{PLACEHOLDERS: Task-scheduling and task-switching}
-        \resumeItem{Designed firmware in ESP-IDF in FreeRTOS environment }
-        \resumeItem{PLACEHOLDER: RTOS-related stuff}
-        \resumeItem{Pair programmed using git version control and VS Code's Live Preview feature }
-
+        \resumeItem{Developing Rust firmware on ESP-IDF and FreeRTOS for a handheld MP3 player}
+        \resumeItem{Implemented an active object architecture using message passing with no shared mutable state}
+        \resumeItem{Built type-safe Rust register enums to prevent invalid DAC page writes at compile time}
+        \resumeItem{Configured the audio DAC over I2C using read-modify-write bit-masks from the datasheet}
+        \resumeItem{Added a startup I2C readback check on DAC registers as a power-on self-test}
+        % \resumeItem{F Streamed 44.1 kHz audio from the SD card to the DAC over I2S}
+        \resumeItem{C Shared a single SPI bus between the SD card and display using DMA transfers}
+        \resumeItem{Handled button inputs via GPIO interrupts and FreeRTOS task notifications with debounce}
+        \resumeItem{Wrote host unit and BDD tests with hardware fakes tracking LLVM coverage on core actor logic}
+        \resumeItem{C Built a breadboard test bench with breakout boards to perform hardware system testing}
+        \resumeItem{Maintained docs-as-code specifications and Mermaid diagrams under Git version control}
+        \resumeItem{D Drew hierarchical KiCad schematics with custom symbols and verified pins via ERC and max ratings}
       \resumeItemListEnd
 
     \resumeProjectHeading
-      {\textbf{Pre-Med Application Website} $|$ \emph{Hendrix College}}{April 2026 -- May 2026}
+      {\textbf{Hot Take: Environmental Monitor} $|$ \emph{C, ESP-IDF, Unity, pytest-bdd}}{November 2026 -- Present}
       \resumeItemListStart
-        \resumeItem{Built a C\# Razor Pages website for the Hendrix pre-med advisory committee to manage applications}
-        \resumeItem{Wrote the technical spec and designed the database and user interface around the committee's requirements}
-        \resumeItem{PLACEHOLDER: Explain the nuance of having everything prepared before meeting with committee members because it was hard to schedule with them. Link that to how TDD works with hardware and safety-critical stuff}
+        \resumeItem{Utilized BME280 and VEML7700 to deploy an autonomous temperature monitoring system}
+        \resumeItem{Drove development using pytest-bdd and Gherkin to cover system level functionality on real hardware}
+        \resumeItem{Wrote sensor drivers in baremetal C}
+        \resumeItem{Utilized priority inversion to write a generic driver interface}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Pre-Med Application Website} $|$ \emph{C\#, ASP.NET Core, SQLite}}{April 2026 -- May 2026}
+      \resumeItemListStart
+        \resumeItem{Built a C\# Razor Pages web app for the Hendrix pre-med committee to manage student applications}
+        \resumeItem{Wrote the technical spec and designed the SQLite database and UI around committee requirements}
+        \resumeItem{Validated design specs and mockups before stakeholder reviews to catch requirement gaps early}
+        \resumeItem{Implemented authorization tests with code coverage to verify only approved users reach restricted pages}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -136,20 +134,23 @@
       {Machine Learning Researcher (Intern)}{May 2025 -- August 2025}
       {NeuroMedical Informatics Lab (NMIL), Washington University in St. Louis}{}
       \resumeItemListStart
-        \resumeItem{Automated testing of a latent variable model's fit across cognitive tasks in Python, tuning hyperparameters with grid search, then random search, which found the same results faster}
-        \resumeItem{Built a pipeline that ran the model for varying lengths of time, graphed each run, and combined them into one aggregate figure in Matplotlib}
-        \resumeItem{Parallelized runs across two NVIDIA A2000 GPUs with bash scripts and cached results to disk, which also saved progress if a session got killed}
-        \resumeItem{Modularized the code and wrote the project's missing documentation, which helped me and future interns}
+        \resumeItem{Traced poor model fits to a GPU memory limit, ruling out overgeneralization as the cause}
+        \resumeItem{Automated latent variable model testing in Python replacing grid search with faster random search}
+        \resumeItem{Built a Matplotlib pipeline to run models at varied lengths and plot aggregate fit comparisons}
+        \resumeItem{Parallelized jobs across two NVIDIA A2000 GPUs with Bash scripts and cached checkpoints to disk}
+        \resumeItem{Verified scripts and data inputs before long GPU runs to prevent wasted compute and silent errors}
+        \resumeItem{Modularized the research codebase and wrote technical documentation for future lab interns}
         \resumeItem{Co-authored ``Bayesian Distributional Models of Executive Functioning'' (\textit{arXiv preprint})}
-        \resumeItem{Presented ``Outperforming Gradient Descent Performance in a Non-Convex Latent Variable Model Space'' at the McKelvey Poster Palooza}
-        \resumeItem{PLACEHOLDER: Try to relate the expensiveness of AI runs with safety-critical standards of making sure everything is tip-topped off}
+        \resumeItem{Presented research poster to over 100 interns from multidisciplinary labs at McKelvey Poster Palooza}
       \resumeItemListEnd
 
     \resumeSubheading
-      {Licensed Pharmaceutical Technician}{February 2022 -- Present}
+      {Licensed Pharmacy Technician}{February 2022 -- Present}
       {CVS Health}{}
       \resumeItemListStart
-        \resumeItem{Maintain accurate patient records and data entry under strict privacy and compliance requirements}
+        \resumeItem{Maintain accurate patient records and data entry under strict HIPAA privacy and compliance rules}
+        \resumeItem{Resolved office workplace conflict by setting up and solving linear optimization problem for }
+        \resumeItem{Managed multiple conflicting responsibilities }
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
