@@ -82,7 +82,7 @@
     \item \textbf{Relevant Coursework:} Data Structures, Artificial Intelligence, Probability \& Statistics, Databases \& Web Systems 
     \item \textbf{Embedded:} ESP32, ESP-IDF, FreeRTOS, I2C, I2S, SPI, UART, DMA, GPIO, Interrupts, Power Management
     \item \textbf{Hardware:} KiCad, Soldering, Multimeter, Logic Analyzer
-    \item \textbf{Languages \& Tools:} Rust, Python, C, C\#, Java, SQL, JavaScript, Git, Linux, Docker, \LaTeX
+    \item \textbf{Languages \& Tools:} C, Rust, Python, C\#, Java, SQL, JavaScript, Git, Linux, Docker, \LaTeX
   \end{itemize}
   \vspace{-6pt}
 
@@ -93,30 +93,30 @@
       {\textbf{jPod: Handheld ESP32 Music Player} $|$ \emph{Rust, ESP-IDF, FreeRTOS, KiCad}}{July 2026 -- Present}
       \resumeItemListStart
         \resumeItem{Developing Rust firmware on ESP-IDF and FreeRTOS for a handheld MP3 player}
-        \resumeItem{Implemented an active object architecture using message passing with no shared mutable state}
+        \resumeItem{Implemented an active-object architecture using message passing with no shared mutable state}
         \resumeItem{Built type-safe Rust register enums to prevent invalid DAC page writes at compile time}
-        \resumeItem{Configured the audio DAC over I2C using read-modify-write bit-masks from the datasheet}
+        \resumeItem{Configured the audio DAC over I2C using read-modify-write bitmasks from the datasheet}
         \resumeItem{Added a startup I2C readback check on DAC registers as a power-on self-test}
         % \resumeItem{F Streamed 44.1 kHz audio from the SD card to the DAC over I2S}
-        \resumeItem{C Shared a single SPI bus between the SD card and display using DMA transfers}
+        % \resumeItem{Shared a single SPI bus between the SD card and display using DMA transfers}
         \resumeItem{Handled button inputs via GPIO interrupts and FreeRTOS task notifications with debounce}
         \resumeItem{Wrote host unit and BDD tests with hardware fakes tracking LLVM coverage on core actor logic}
-        \resumeItem{C Built a breadboard test bench with breakout boards to perform hardware system testing}
+        \resumeItem{Built a breadboard test bench with breakout boards to perform hardware system testing}
         \resumeItem{Maintained docs-as-code specifications and Mermaid diagrams under Git version control}
-        \resumeItem{D Drew hierarchical KiCad schematics with custom symbols and verified pins via ERC and max ratings}
+        \resumeItem{Drew hierarchical KiCad schematics with custom symbols and verified pins via ERC and max ratings}
       \resumeItemListEnd
 
     \resumeProjectHeading
       {\textbf{Hot Take: Environmental Monitor} $|$ \emph{C, ESP-IDF, Unity, pytest-bdd}}{November 2026 -- Present}
       \resumeItemListStart
-        \resumeItem{Utilized BME280 and VEML7700 to deploy an autonomous temperature monitoring system}
-        \resumeItem{Drove development using pytest-bdd and Gherkin to cover system level functionality on real hardware}
-        \resumeItem{Wrote sensor drivers in baremetal C}
-        \resumeItem{Utilized priority inversion to write a generic driver interface}
+        \resumeItem{Built an autonomous environmental monitor using BME280 and VEML7700 sensors over I2C}
+        \resumeItem{Drove hardware-in-the-loop testing using pytest-bdd and Gherkin to verify system-level behavior}
+        \resumeItem{Wrote register-level C sensor drivers from datasheets and verified them with Unity unit tests}
+        \resumeItem{Applied dependency inversion in C to build a generic hardware-agnostic driver interface}
       \resumeItemListEnd
 
     \resumeProjectHeading
-      {\textbf{Pre-Med Application Website} $|$ \emph{C\#, ASP.NET Core, SQLite}}{April 2026 -- May 2026}
+      {\textbf{MedApp: Pre-Med Application Website} $|$ \emph{C\#, ASP.NET Core, SQLite}}{April 2026 -- May 2026}
       \resumeItemListStart
         \resumeItem{Built a C\# Razor Pages web app for the Hendrix pre-med committee to manage student applications}
         \resumeItem{Wrote the technical spec and designed the SQLite database and UI around committee requirements}
@@ -134,14 +134,14 @@
       {Machine Learning Researcher (Intern)}{May 2025 -- August 2025}
       {NeuroMedical Informatics Lab (NMIL), Washington University in St. Louis}{}
       \resumeItemListStart
-        \resumeItem{Traced poor model fits to a GPU memory limit, ruling out overgeneralization as the cause}
-        \resumeItem{Automated latent variable model testing in Python replacing grid search with faster random search}
+        \resumeItem{Traced poor model fits to a GPU memory limit and ruled out overgeneralization as the cause}
+        \resumeItem{Automated latent-variable model testing in Python, replacing grid search with faster random search}
         \resumeItem{Built a Matplotlib pipeline to run models at varied lengths and plot aggregate fit comparisons}
         \resumeItem{Parallelized jobs across two NVIDIA A2000 GPUs with Bash scripts and cached checkpoints to disk}
         \resumeItem{Verified scripts and data inputs before long GPU runs to prevent wasted compute and silent errors}
         \resumeItem{Modularized the research codebase and wrote technical documentation for future lab interns}
         \resumeItem{Co-authored ``Bayesian Distributional Models of Executive Functioning'' (\textit{arXiv preprint})}
-        \resumeItem{Presented research poster to over 100 interns from multidisciplinary labs at McKelvey Poster Palooza}
+        \resumeItem{Presented research poster to 100+ interns from multidisciplinary labs at McKelvey Poster Palooza}
       \resumeItemListEnd
 
     \resumeSubheading
@@ -149,8 +149,7 @@
       {CVS Health}{}
       \resumeItemListStart
         \resumeItem{Maintain accurate patient records and data entry under strict HIPAA privacy and compliance rules}
-        \resumeItem{Resolved office workplace conflict by setting up and solving linear optimization problem for }
-        \resumeItem{Managed multiple conflicting responsibilities }
+        \resumeItem{Balanced technician station rotations by modeling shift assignments as a linear optimization problem}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
