@@ -92,36 +92,36 @@
     \resumeProjectHeading
       {\textbf{jPod: Handheld ESP32 Music Player} $|$ \emph{Rust, ESP-IDF, FreeRTOS, KiCad}}{July 2026 -- Present}
       \resumeItemListStart
-        \resumeItem{Developing Rust firmware on ESP-IDF and FreeRTOS for a handheld MP3 player}
+        \resumeItem{Developing firmware that plays songs from an SD card with a scrollable title menu, pause, and skip}
         \resumeItem{Implemented an active-object architecture using message passing with no shared mutable state}
-        \resumeItem{Built type-safe Rust register enums to prevent invalid DAC page writes at compile time}
+        \resumeItem{Encoded DAC registers as type-safe Rust enums to prevent invalid page writes at compile time}
         \resumeItem{Configured the audio DAC over I2C using read-modify-write bitmasks from the datasheet}
-        \resumeItem{Added a startup I2C readback check on DAC registers as a power-on self-test}
-        % \resumeItem{F Streamed 44.1 kHz audio from the SD card to the DAC over I2S}
+        \resumeItem{Designed a power-on self-test that reads back DAC registers over I2C at startup}
+        % \resumeItem{Streamed 44.1 kHz audio from the SD card to the DAC over I2S}
         % \resumeItem{Shared a single SPI bus between the SD card and display using DMA transfers}
-        \resumeItem{Handled button inputs via GPIO interrupts and FreeRTOS task notifications with debounce}
-        \resumeItem{Wrote host unit and BDD tests with hardware fakes tracking LLVM coverage on core actor logic}
-        \resumeItem{Built a breadboard test bench with breakout boards to perform hardware system testing}
+        \resumeItem{Processed button input via GPIO interrupts and FreeRTOS task notifications with software debouncing}
+        \resumeItem{Wrote host-side unit and BDD tests with hardware fakes, reaching $\sim$90\% LLVM coverage of actor logic}
+        \resumeItem{Assembled a breadboard test bench from breakout boards for system-level hardware validation}
         \resumeItem{Maintained docs-as-code specifications and Mermaid diagrams under Git version control}
-        \resumeItem{Drew hierarchical KiCad schematics with custom symbols and verified pins via ERC and max ratings}
+        \resumeItem{Drew hierarchical KiCad schematics with custom symbols; checked pins via ERC and absolute max ratings}
       \resumeItemListEnd
 
     \resumeProjectHeading
       {\textbf{Hot Take: Environmental Monitor} $|$ \emph{C, ESP-IDF, Unity, pytest-bdd}}{November 2026 -- Present}
       \resumeItemListStart
-        \resumeItem{Built an autonomous environmental monitor using BME280 and VEML7700 sensors over I2C}
-        \resumeItem{Drove hardware-in-the-loop testing using pytest-bdd and Gherkin to verify system-level behavior}
-        \resumeItem{Wrote register-level C sensor drivers from datasheets and verified them with Unity unit tests}
-        \resumeItem{Applied dependency inversion in C to build a generic hardware-agnostic driver interface}
+        \resumeItem{Engineered an autonomous environmental monitor using BME280 and VEML7700 sensors over I2C}
+        \resumeItem{Automated hardware-in-the-loop tests with pytest-bdd and Gherkin scenarios to verify system behavior}
+        \resumeItem{Developed register-level C sensor drivers from datasheets, unit-tested with Unity}
+        \resumeItem{Applied dependency inversion in C to define a hardware-agnostic driver interface}
       \resumeItemListEnd
 
     \resumeProjectHeading
       {\textbf{MedApp: Pre-Med Application Website} $|$ \emph{C\#, ASP.NET Core, SQLite}}{April 2026 -- May 2026}
       \resumeItemListStart
-        \resumeItem{Built a C\# Razor Pages web app for the Hendrix pre-med committee to manage student applications}
-        \resumeItem{Wrote the technical spec and designed the SQLite database and UI around committee requirements}
-        \resumeItem{Validated design specs and mockups before stakeholder reviews to catch requirement gaps early}
-        \resumeItem{Implemented authorization tests with code coverage to verify only approved users reach restricted pages}
+        \resumeItem{Delivered a C\# Razor Pages web app that Hendrix pre-med applicants use to apply through the committee}
+        \resumeItem{Authored the technical spec and designed the SQLite database and UI around committee requirements}
+        \resumeItem{Interviewed the committee to elicit user stories, then mapped them to Moqups mockups and feature pipelines}
+        \resumeItem{Enforced access control with authorization tests confirming only approved users reach restricted pages}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -134,21 +134,22 @@
       {Machine Learning Researcher (Intern)}{May 2025 -- August 2025}
       {NeuroMedical Informatics Lab (NMIL), Washington University in St. Louis}{}
       \resumeItemListStart
-        \resumeItem{Traced poor model fits to a GPU memory limit and ruled out overgeneralization as the cause}
-        \resumeItem{Automated latent-variable model testing in Python, replacing grid search with faster random search}
-        \resumeItem{Built a Matplotlib pipeline to run models at varied lengths and plot aggregate fit comparisons}
+        \resumeItem{Automated Python benchmarks comparing multi-restart gradient descent against grid search optimization}
+        \resumeItem{Diagnosed overfitting on sparse data by validating model fits against synthetic ground-truth parameters}
+        \resumeItem{Showed cheap 1--2 restart fits had 4$\times$ lower RMSE on early predictions than costly high-restart GPU runs}
+        \resumeItem{Created a Matplotlib pipeline plotting aggregate fit comparisons across restart counts and grid sizes}
         \resumeItem{Parallelized jobs across two NVIDIA A2000 GPUs with Bash scripts and cached checkpoints to disk}
-        \resumeItem{Verified scripts and data inputs before long GPU runs to prevent wasted compute and silent errors}
-        \resumeItem{Modularized the research codebase and wrote technical documentation for future lab interns}
-        \resumeItem{Co-authored ``Bayesian Distributional Models of Executive Functioning'' (\textit{arXiv preprint})}
-        \resumeItem{Presented research poster to 100+ interns from multidisciplinary labs at McKelvey Poster Palooza}
+        \resumeItem{Checked scripts and data inputs before long GPU runs to prevent wasted compute and silent errors}
+        \resumeItem{Modularized the research codebase and documented it for future lab interns}
+        \resumeItem{Co-authored \href{https://arxiv.org/abs/2510.00387}{``Bayesian Distributional Models of Executive Functioning''} (\textit{arXiv preprint})}
+        \resumeItem{Presented a research poster to 100+ interns from multidisciplinary labs at McKelvey Poster Palooza}
       \resumeItemListEnd
 
     \resumeSubheading
       {Licensed Pharmacy Technician}{February 2022 -- Present}
       {CVS Health}{}
       \resumeItemListStart
-        \resumeItem{Maintain accurate patient records and data entry under strict HIPAA privacy and compliance rules}
+        \resumeItem{Perform accurate patient data entry and record keeping under strict HIPAA privacy and compliance rules}
         \resumeItem{Balanced technician station rotations by modeling shift assignments as a linear optimization problem}
       \resumeItemListEnd
 
